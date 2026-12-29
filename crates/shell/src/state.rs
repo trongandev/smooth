@@ -584,6 +584,7 @@ impl State {
             sound: Default::default(),
             mixer: false,
             net: Default::default(),
+            buds: Default::default(),
             battery: None,
             can_hibernate: false,
             screens: vec![],
