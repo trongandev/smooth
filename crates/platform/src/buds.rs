@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use windows::core::*;
 use windows::Devices::Bluetooth::BluetoothDevice;
 use windows::Devices::Bluetooth::Rfcomm::RfcommServiceId;
-use windows::Devices::Enumeration::{DeviceInformation, DeviceInformationKind};
+use windows::Devices::Enumeration::DeviceInformation;
 use windows::Networking::Sockets::StreamSocket;
 use windows::Storage::Streams::{DataReader, DataWriter, InputStreamOptions};
 
@@ -29,7 +29,7 @@ fn spp_guid() -> GUID {
 
 fn find_buds3_pro() -> Result<Option<BluetoothDevice>> {
     let selector = BluetoothDevice::GetDeviceSelectorFromConnectionStatus(windows::Devices::Bluetooth::BluetoothConnectionStatus::Connected)?;
-    let all = DeviceInformation::FindAllAsyncWithKindAqsFilter(&selector, DeviceInformationKind::AssociationEndpoint)?.join()?;
+    let all = DeviceInformation::FindAllAsyncAqsFilter(&selector)?.join()?;
     for info in all {
         let Ok(name) = info.Name() else { continue };
         if is_galaxy_buds3_pro(&name.to_string()) {
