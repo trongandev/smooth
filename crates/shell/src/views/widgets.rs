@@ -647,14 +647,7 @@ pub fn body(ui: &mut Ui, w: &What) {
             let shown = !st.cfg.devices.is_hidden(&d.name);
             let name = d.name.clone();
             let toggle_r = r.cut_right(44.0);
-            ui.toggle(
-                rect(toggle_r.x - 10.0, r.y, 54.0, r.h),
-                0.0,
-                10.0,
-                shown,
-                &d.name,
-                Act::Set(std::rc::Rc::new(move |c: &mut Config| c.devices.toggle(&name))),
-            );
+            ui.toggle(rect(toggle_r.x - 10.0, r.y, 54.0, r.h), 0.0, 10.0, shown, &d.name, Act::Set(std::rc::Rc::new(move |c: &mut Config| c.devices.toggle(&name))));
             r.cut_right(8.0);
 
             let sub = if let Some(v) = d.battery.filter(|_| d.connected) {

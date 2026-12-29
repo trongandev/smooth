@@ -1,14 +1,12 @@
 //! Samsung Galaxy Buds3 Pro RFCOMM (SPP) worker.
 use crate::Post;
 use smooth_core::bluetooth::is_galaxy_buds3_pro;
-use smooth_core::galaxy_buds::{
-    decode_stream, encode_set_equalizer, encode_set_noise_control, BudsEvent, BudsState, EqPreset, NoiseControl, SPP_UUID,
-};
+use smooth_core::galaxy_buds::{decode_stream, encode_set_equalizer, encode_set_noise_control, BudsEvent, BudsState, EqPreset, NoiseControl, SPP_UUID};
 use std::sync::mpsc::{channel, Sender};
 use std::sync::{Arc, Mutex};
 use windows::core::*;
-use windows::Devices::Bluetooth::Rfcomm::RfcommServiceId;
 use windows::Devices::Bluetooth::BluetoothDevice;
+use windows::Devices::Bluetooth::Rfcomm::RfcommServiceId;
 use windows::Devices::Enumeration::{DeviceInformation, DeviceInformationKind};
 use windows::Networking::Sockets::StreamSocket;
 use windows::Storage::Streams::{DataReader, DataWriter, InputStreamOptions};
@@ -30,9 +28,7 @@ fn spp_guid() -> GUID {
 }
 
 fn find_buds3_pro() -> Result<Option<BluetoothDevice>> {
-    let selector = BluetoothDevice::GetDeviceSelectorFromConnectionStatus(
-        windows::Devices::Bluetooth::BluetoothConnectionStatus::Connected,
-    )?;
+    let selector = BluetoothDevice::GetDeviceSelectorFromConnectionStatus(windows::Devices::Bluetooth::BluetoothConnectionStatus::Connected)?;
     let all = DeviceInformation::FindAllAsyncWithKindAqsFilter(&selector, DeviceInformationKind::AssociationEndpoint)?.join()?;
     for info in all {
         let Ok(name) = info.Name() else { continue };
@@ -57,13 +53,7 @@ fn connect(post: &Post<BudsState>, state: &Arc<Mutex<BudsState>>) -> Result<Conn
     }
     let service = services.GetAt(0)?;
     let socket = StreamSocket::new()?;
-    socket
-        .ConnectWithProtectionLevelAsync(
-            &service.ConnectionHostName()?,
-            &service.ConnectionServiceName()?,
-            service.ProtectionLevel()?,
-        )?
-        .join()?;
+    socket.ConnectWithProtectionLevelAsync(&service.ConnectionHostName()?, &service.ConnectionServiceName()?, service.ProtectionLevel()?)?.join()?;
 
     let writer = DataWriter::CreateDataWriter(&socket.OutputStream()?)?;
     let reader = DataReader::CreateDataReader(&socket.InputStream()?)?;

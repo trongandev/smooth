@@ -22,12 +22,7 @@ pub enum NoiseControl {
 }
 
 impl NoiseControl {
-    pub const ALL: [NoiseControl; 4] = [
-        NoiseControl::Off,
-        NoiseControl::Anc,
-        NoiseControl::Ambient,
-        NoiseControl::Adaptive,
-    ];
+    pub const ALL: [NoiseControl; 4] = [NoiseControl::Off, NoiseControl::Anc, NoiseControl::Ambient, NoiseControl::Adaptive];
 
     pub fn from_byte(b: u8) -> Self {
         match b {
@@ -53,14 +48,7 @@ pub enum EqPreset {
 }
 
 impl EqPreset {
-    pub const PRESETS: [EqPreset; 6] = [
-        EqPreset::Normal,
-        EqPreset::BassBoost,
-        EqPreset::Soft,
-        EqPreset::Dynamic,
-        EqPreset::Clear,
-        EqPreset::TrebleBoost,
-    ];
+    pub const PRESETS: [EqPreset; 6] = [EqPreset::Normal, EqPreset::BassBoost, EqPreset::Soft, EqPreset::Dynamic, EqPreset::Clear, EqPreset::TrebleBoost];
 
     pub fn from_byte(b: u8) -> Self {
         match b {
@@ -231,9 +219,7 @@ fn parse_message(msg_id: u8, payload: &[u8]) -> Option<BudsEvent> {
             }
             Some(BudsEvent::ExtendedStatus(state))
         }
-        MSG_NOISE_CONTROLS_UPDATE | MSG_NOISE_CONTROLS if !payload.is_empty() => {
-            Some(BudsEvent::NoiseControlChanged(NoiseControl::from_byte(payload[0])))
-        }
+        MSG_NOISE_CONTROLS_UPDATE | MSG_NOISE_CONTROLS if !payload.is_empty() => Some(BudsEvent::NoiseControlChanged(NoiseControl::from_byte(payload[0]))),
         _ => None,
     }
 }
